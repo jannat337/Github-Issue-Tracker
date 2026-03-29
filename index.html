@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Issues Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .tab-active { background-color: #4F46E5 !important; color: white !important; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] min-h-screen">
+
+    <section id="login-page" class="flex items-center justify-center min-h-screen">
+        <div class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100 w-full max-w-[420px] text-center">
+            <img src="assets/github-logo.png" alt="Logo" class="w-20 mx-auto mb-6">
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">GitHub Issues Tracker</h1>
+            <p class="text-gray-400 text-sm mb-8">Sign in to manage your issues</p>
+            
+            <form id="login-form" class="space-y-5 text-left">
+                <div>
+                    <label class="text-sm font-semibold mb-1 block text-gray-700">Username</label>
+                    <input type="text" id="username" placeholder="Enter Username" class="input input-bordered w-full focus:outline-indigo-500" required />
+                    <p class="text-[10px] text-indigo-600 mt-1">Default: admin</p>
+                </div>
+                <div>
+                    <label class="text-sm font-semibold mb-1 block text-gray-700">Password</label>
+                    <input type="password" id="password" placeholder="Enter Password" class="input input-bordered w-full focus:outline-indigo-500" required />
+                    <p class="text-[10px] text-indigo-600 mt-1">Default: admin123</p>
+                </div>
+                <button type="submit" class="btn bg-[#4F46E5] hover:bg-indigo-700 text-white w-full border-none shadow-lg shadow-indigo-200">Sign In</button>
+            </form>
+            <div class="mt-8 border-t pt-6 bg-gray-50 rounded-b-2xl -mx-10 -mb-10 p-6">
+                <p class="text-xs text-gray-400 mb-1">Demo Credentials:</p>
+                <p class="text-xs font-bold text-gray-600">Username: admin | Password: admin123</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="main-page" class="hidden">
+        <nav class="navbar bg-white border-b px-6 lg:px-20 py-4">
+            <div class="flex-1 gap-2">
+                <img src="assets/github-logo.png" class="w-8">
+                <span class="font-bold text-xl tracking-tight">GitHub Issues Tracker</span>
+            </div>
+            <div class="flex-none gap-3">
+                <div class="relative">
+                    <input type="text" id="search-input" placeholder="Search issues..." class="input input-bordered input-sm w-48 lg:w-72 pr-10" />
+                    <svg class="w-4 h-4 absolute right-3 top-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+                <button id="search-btn" class="btn btn-sm bg-[#4F46E5] text-white border-none px-6">+ New Issue</button>
+            </div>
+        </nav>
+
+        <main class="max-w-7xl mx-auto p-6 lg:p-12">
+            <div class="flex gap-3 mb-10">
+                <button class="btn btn-sm px-8 tab-btn tab-active border-none" onclick="filterIssues('all', this)">All</button>
+                <button class="btn btn-sm px-8 tab-btn bg-white border-gray-200" onclick="filterIssues('open', this)">Open</button>
+                <button class="btn btn-sm px-8 tab-btn bg-white border-gray-200" onclick="filterIssues('closed', this)">Closed</button>
+            </div>
+
+            <div class="flex items-center gap-4 mb-8">
+                <div class="p-3 bg-white shadow-sm border border-gray-100 rounded-xl">
+                    <img src="assets/Aperture.png" class="w-6 h-6" alt="Aperture">
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800" id="count-text">0 Issues</h2>
+                    <p class="text-gray-400 text-sm">Track and manage your project issues</p>
+                </div>
+                <div class="ml-auto flex gap-6 text-[13px] font-semibold">
+                    <span class="flex items-center gap-2 text-gray-600"><span class="w-2.5 h-2.5 rounded-full bg-[#22C55E]"></span> Open</span>
+                    <span class="flex items-center gap-2 text-gray-600"><span class="w-2.5 h-2.5 rounded-full bg-[#A855F7]"></span> Closed</span>
+                </div>
+            </div>
+
+            <div id="loader" class="hidden flex justify-center py-20">
+                <span class="loading loading-spinner loading-lg text-indigo-600"></span>
+            </div>
+
+            <div id="issues-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </main>
+    </section>
+
+    <dialog id="issue_modal" class="modal">
+        <div class="modal-box max-w-2xl p-0 overflow-hidden rounded-2xl bg-white">
+            <div id="modal-content" class="p-8">
+                </div>
+        </div>
+        <form method="dialog" class="modal-backdrop bg-slate-900/60">
+            <button>close</button>
+        </form>
+    </dialog>
+
+    <script src="app.js"></script>
+</body>
+</html>
